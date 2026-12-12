@@ -9,14 +9,16 @@ const equipmentOptions = [
   "Servidores",
   "Infraestructura TI",
   "Capacitaciones",
-  "Licitacion",
+  "Licitación",
   "Proyecto",
   "Otro",
 ]
 
+const MIN_EQUIPMENT_QUANTITY = 5
+
 const termOptions = [
-  "3 a 12 meses",
-  "Mas de 12 meses",
+  "6 a 12 meses",
+  "Más de 12 meses",
 ]
 
 type QuoteFormProps = {
@@ -24,7 +26,7 @@ type QuoteFormProps = {
   title?: string
 }
 
-export function QuoteForm({ defaultEquipmentType = "Computadores", title = "Solicita una cotizacion" }: QuoteFormProps) {
+export function QuoteForm({ defaultEquipmentType = "Computadores", title = "Solicita una cotización" }: QuoteFormProps) {
   const initialEquipmentType = equipmentOptions.includes(defaultEquipmentType) ? defaultEquipmentType : "Computadores"
   const [equipmentType, setEquipmentType] = useState(initialEquipmentType)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -44,6 +46,23 @@ export function QuoteForm({ defaultEquipmentType = "Computadores", title = "Soli
     const plazo = String(formData.get("plazo") ?? "").trim()
     const comuna = String(formData.get("comuna") ?? "").trim()
     const requerimientos = String(formData.get("requerimientos") ?? "").trim()
+    const cantidadNumber = Number(cantidad)
+
+    if (!Number.isInteger(cantidadNumber) || cantidadNumber < MIN_EQUIPMENT_QUANTITY) {
+      setSubmitState({
+        type: "error",
+        message: "Ingresa una cantidad válida desde 5 equipos.",
+      })
+      return
+    }
+
+    if (!termOptions.includes(plazo)) {
+      setSubmitState({
+        type: "error",
+        message: "Selecciona un plazo de arriendo desde 6 meses.",
+      })
+      return
+    }
 
     setIsSubmitting(true)
     setSubmitState(null)
@@ -94,7 +113,7 @@ export function QuoteForm({ defaultEquipmentType = "Computadores", title = "Soli
       <div>
         <h3 className="font-display text-[24px] font-extrabold tracking-[-0.02em] text-white">{title}</h3>
         <p className="mt-2 text-[14.5px] leading-[1.6] text-[#9fabc2]">
-          Envia tu solicitud y nuestro equipo comercial la recibira directamente para preparar la cotizacion.
+          Envía tu solicitud y nuestro equipo comercial la recibirá directamente para preparar la cotización.
         </p>
       </div>
 
@@ -125,7 +144,7 @@ export function QuoteForm({ defaultEquipmentType = "Computadores", title = "Soli
           />
         </label>
         <label className="block">
-          <span className="text-sm font-medium text-[#d6deed]">Telefono</span>
+          <span className="text-sm font-medium text-[#d6deed]">Teléfono</span>
           <input
             name="telefono"
             className="mt-2 h-11 w-full rounded-[10px] border border-[#31405c] bg-[#0f1a2e] px-3 text-sm text-white outline-none transition-colors focus:border-[#7fa8f5]"
@@ -149,9 +168,15 @@ export function QuoteForm({ defaultEquipmentType = "Computadores", title = "Soli
         <label className="block">
           <span className="text-sm font-medium text-[#d6deed]">Cantidad estimada</span>
           <input
+            type="number"
             name="cantidad"
             required
-            placeholder="Ej: 25 equipos"
+            min={MIN_EQUIPMENT_QUANTITY}
+            step={1}
+            inputMode="numeric"
+            placeholder="Ej.: 25"
+            onInvalid={(event) => event.currentTarget.setCustomValidity("Ingresa una cantidad válida desde 5 equipos.")}
+            onInput={(event) => event.currentTarget.setCustomValidity("")}
             className="mt-2 h-11 w-full rounded-[10px] border border-[#31405c] bg-[#0f1a2e] px-3 text-sm text-white outline-none transition-colors focus:border-[#7fa8f5]"
           />
         </label>
@@ -161,6 +186,8 @@ export function QuoteForm({ defaultEquipmentType = "Computadores", title = "Soli
             name="plazo"
             required
             defaultValue=""
+            onInvalid={(event) => event.currentTarget.setCustomValidity("Selecciona un plazo de arriendo desde 6 meses.")}
+            onChange={(event) => event.currentTarget.setCustomValidity("")}
             className="mt-2 h-11 w-full rounded-[10px] border border-[#31405c] bg-[#0f1a2e] px-3 text-sm text-white outline-none transition-colors focus:border-[#7fa8f5]"
           >
             <option value="" disabled>
@@ -185,22 +212,27 @@ export function QuoteForm({ defaultEquipmentType = "Computadores", title = "Soli
       </div>
 
       <label className="mt-4 block">
-        <span className="text-sm font-medium text-[#d6deed]">Requerimientos tecnicos o contexto</span>
+        <span className="text-sm font-medium text-[#d6deed]">Requerimientos técnicos o contexto</span>
         <textarea
           name="requerimientos"
           required
           rows={5}
-          placeholder="Ej: notebooks para onboarding con Microsoft 365, entrega en Santiago y soporte durante 3 meses"
+          placeholder="Ej.: 25 notebooks para incorporación de personal, Microsoft 365, entrega en Santiago y soporte durante el período de arriendo"
           className="mt-2 w-full rounded-[10px] border border-[#31405c] bg-[#0f1a2e] px-3 py-3 text-sm text-white outline-none transition-colors focus:border-[#7fa8f5]"
         />
       </label>
 
+      <p className="mt-4 text-[12.5px] leading-[1.5] text-[#9fabc2]">
+        El envío de esta solicitud no implica un compromiso de contratación. Las condiciones comerciales y garantías serán definidas durante el proceso de
+        cotización.
+      </p>
+
       <button
         type="submit"
         disabled={isSubmitting}
-        className="mt-5 inline-flex items-center justify-center rounded-[10px] bg-[#1656c9] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2f6fe0]"
+        className="mt-4 inline-flex items-center justify-center rounded-[10px] bg-[#1656c9] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2f6fe0]"
       >
-        {isSubmitting ? "Enviando solicitud..." : "Enviar solicitud de cotizacion"}
+        {isSubmitting ? "Enviando solicitud..." : "Enviar solicitud de cotización"}
       </button>
 
       {submitState ? (

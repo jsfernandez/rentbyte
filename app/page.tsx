@@ -3,6 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { JsonLd } from "@/components/json-ld"
 import { QuoteForm } from "@/components/quote-form"
+import { RentalConditionsCard } from "@/components/rental-conditions-card"
 import {
   ArrowRight,
   Check,
@@ -706,10 +707,10 @@ export default function RentBytePage() {
                 id="contact-heading"
                 className="font-display text-[32px] font-extrabold leading-tight tracking-[-0.02em] text-white sm:text-[40px]"
               >
-                Comienza tu cotizacion hoy
+                Comienza tu cotización hoy
               </h2>
               <p className="mt-4 max-w-[620px] text-[18px] leading-[1.6] text-[#b9c5da]">
-                Cuentanos las necesidades de tu organizacion, licitacion o proyecto. El formulario envia cantidad, tipo de equipo, plazo y comuna directo a nuestro equipo comercial.
+                Cuéntanos las necesidades de tu organización, licitación o proyecto. El formulario envía cantidad, tipo de equipo, plazo y comuna directo a nuestro equipo comercial.
               </p>
               <div className="mt-8 space-y-4 text-[15px] leading-[1.65] text-[#cdd8ea]">
                 <p>
@@ -721,27 +722,20 @@ export default function RentBytePage() {
                 </p>
                 <p>
                   <span className="block text-[13px] font-bold uppercase tracking-[0.08em] text-[#7fa8f5]">Cobertura</span>
-                  Atendemos empresas privadas, instituciones publicas y procesos de licitacion en todo Chile, con coordinacion operativa desde Santiago.
+                  Atendemos empresas privadas, instituciones públicas y procesos de licitación en todo Chile, con coordinación operativa desde Santiago.
                 </p>
                 <p>
-                  <span className="block text-[13px] font-bold uppercase tracking-[0.08em] text-[#7fa8f5]">Enlaces utiles</span>
+                  <span className="block text-[13px] font-bold uppercase tracking-[0.08em] text-[#7fa8f5]">Enlaces útiles</span>
                   <Link href="/contacto" className="font-semibold text-white hover:text-[#7fa8f5]">Contacto</Link>,{" "}
                   <Link href="/privacy" className="font-semibold text-white hover:text-[#7fa8f5]">Privacidad</Link> y{" "}
-                  <Link href="/terminos" className="font-semibold text-white hover:text-[#7fa8f5]">Terminos</Link>.
+                  <Link href="/terminos" className="font-semibold text-white hover:text-[#7fa8f5]">Términos</Link>.
                 </p>
               </div>
 
-              <div className="mt-8 rounded-2xl border border-[#24324c] bg-[#12203a] p-5 text-[14.5px] leading-[1.65] text-[#b9c5da]">
-                <p>
-                  Atendemos proyectos desde 5 equipos y plazos de arriendo desde 6 meses en adelante, una base que nos permite ofrecer una implementacion
-                  bien coordinada, equipos listos para operar desde la entrega y garantia con cambio de equipo ante defectos de fabrica. Cuando el
-                  requerimiento es de mayor escala, como 50 equipos o mas, planificamos disponibilidad, preparacion y despliegue con la anticipacion
-                  adecuada, por lo que estos proyectos suelen requerir mas tiempo de coordinacion. No trabajamos arriendos por menos de 6 meses.
-                </p>
-              </div>
+              <RentalConditionsCard className="mt-8" />
             </div>
 
-            <QuoteForm defaultEquipmentType="Computadores" title="Preparar solicitud de cotizacion" />
+            <QuoteForm defaultEquipmentType="Computadores" title="Preparar solicitud de cotización" />
           </div>
         </section>
       </main>

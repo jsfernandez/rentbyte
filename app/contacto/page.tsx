@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Mail } from "lucide-react"
 import { QuoteForm } from "@/components/quote-form"
+import { RentalConditionsCard } from "@/components/rental-conditions-card"
 
 const SITE_URL = "https://rentbyte.cl"
 const EMAIL = "contacto@rentbyte.cl"
@@ -73,10 +74,10 @@ export default function ContactoPage() {
               Contacto comercial
             </p>
             <h1 className="mt-6 max-w-[720px] font-display text-[40px] font-extrabold leading-[1.05] tracking-[-0.02em] text-[#10141c] sm:text-[52px]">
-              Solicita una cotizacion a RentByte
+              Solicita una cotización a RentByte
             </h1>
             <p className="mt-5 max-w-[700px] text-[18px] leading-[1.6] text-[#4a5568]">
-              Indica cantidad, tipo de equipo, plazo y comuna. La solicitud llega directo a nuestro correo comercial para responder con una propuesta tecnica y comercial.
+              Indica cantidad, tipo de equipo, plazo y comuna. La solicitud llega directo a nuestro correo comercial para responder con una propuesta técnica y comercial.
             </p>
           </div>
         </section>
@@ -102,30 +103,22 @@ export default function ContactoPage() {
                   Atencion comercial desde Santiago con evaluacion de despliegues para empresas en otras comunas y regiones de Chile.
                 </p>
                 <p>
-                  <span className="block text-[13px] font-bold uppercase tracking-[0.08em] text-[#7fa8f5]">Que ayuda a cotizar mejor</span>
-                  Cantidad de equipos, perfil tecnico, plazo, comuna, fecha estimada y si necesitas soporte, configuracion o documentacion para compras formales.
+                  <span className="block text-[13px] font-bold uppercase tracking-[0.08em] text-[#7fa8f5]">Qué ayuda a cotizar mejor</span>
+                  Cantidad de equipos, perfil técnico, plazo, comuna, fecha estimada y si necesitas soporte, configuración o documentación para compras formales.
                 </p>
               </div>
 
-              <div className="mt-8 rounded-2xl border border-[#24324c] bg-[#12203a] p-5 text-[14.5px] leading-[1.65] text-[#b9c5da]">
-                <p>
-                  Disenamos propuestas a medida desde 5 equipos y con contratos de arriendo desde 6 meses en adelante, lo que nos permite asegurar una
-                  implementacion ordenada, equipos correctamente preparados y una entrega alineada con tu operacion. Ademas, ofrecemos garantia y cambio
-                  de equipo ante defectos de fabrica, para dar continuidad a tu operacion. En proyectos de mayor escala, especialmente desde 50 equipos o
-                  mas, coordinamos disponibilidad, configuracion y despliegue con la anticipacion necesaria para cumplir bien, por lo que los plazos se
-                  evaluan caso a caso. No trabajamos arriendos por menos de 6 meses.
-                </p>
-              </div>
+              <RentalConditionsCard className="mt-8" />
 
               <div className="mt-8 rounded-2xl border border-[#24324c] bg-[#12203a] p-5 text-[14.5px] leading-[1.65] text-[#b9c5da]">
                 <p>
-                  Enlaces utiles: <Link href="/privacy" className="font-semibold text-white hover:text-[#7fa8f5]">Politica de privacidad</Link> y{" "}
-                  <Link href="/terminos" className="font-semibold text-white hover:text-[#7fa8f5]">Terminos del servicio</Link>.
+                  Enlaces útiles: <Link href="/privacy" className="font-semibold text-white hover:text-[#7fa8f5]">Política de privacidad</Link> y{" "}
+                  <Link href="/terminos" className="font-semibold text-white hover:text-[#7fa8f5]">Términos del servicio</Link>.
                 </p>
               </div>
             </div>
 
-            <QuoteForm title="Preparar solicitud de cotizacion" />
+            <QuoteForm title="Preparar solicitud de cotización" />
           </div>
         </section>
       </main>

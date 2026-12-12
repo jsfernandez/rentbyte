@@ -6,6 +6,8 @@ const resend = resendApiKey ? new Resend(resendApiKey) : null
 
 const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL || "contacto@rentbyte.cl"
 const CONTACT_FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || "RentByte <onboarding@resend.dev>"
+const MIN_EQUIPMENT_QUANTITY = 5
+const ALLOWED_TERMS = new Set(["6 a 12 meses", "Más de 12 meses"])
 
 type ContactPayload = {
   nombre?: string
@@ -20,18 +22,18 @@ type ContactPayload = {
 }
 
 function normalize(value: unknown) {
+  if (typeof value === "number" && Number.isFinite(value)) {
+    return String(value)
+  }
+
   return typeof value === "string" ? value.trim() : ""
 }
 
 export async function POST(request: Request) {
-  if (!resend) {
-    return NextResponse.json({ error: "Falta configurar RESEND_API_KEY." }, { status: 500 })
-  }
-
   const body = (await request.json().catch(() => null)) as ContactPayload | null
 
   if (!body) {
-    return NextResponse.json({ error: "Solicitud invalida." }, { status: 400 })
+    return NextResponse.json({ error: "Solicitud inválida." }, { status: 400 })
   }
 
   const nombre = normalize(body.nombre)
@@ -48,19 +50,33 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Completa todos los campos obligatorios." }, { status: 400 })
   }
 
+  const cantidadNumber = Number(cantidad)
+
+  if (!Number.isInteger(cantidadNumber) || cantidadNumber < MIN_EQUIPMENT_QUANTITY) {
+    return NextResponse.json({ error: "Ingresa una cantidad válida desde 5 equipos." }, { status: 400 })
+  }
+
+  if (!ALLOWED_TERMS.has(plazo)) {
+    return NextResponse.json({ error: "Selecciona un plazo de arriendo desde 6 meses." }, { status: 400 })
+  }
+
+  if (!resend) {
+    return NextResponse.json({ error: "Falta configurar RESEND_API_KEY." }, { status: 500 })
+  }
+
   try {
     await resend.emails.send({
       from: CONTACT_FROM_EMAIL,
       to: [CONTACT_TO_EMAIL],
       replyTo: email,
-      subject: `Cotizacion RentByte - ${tipo} - ${empresa}`,
+      subject: `Cotización RentByte - ${tipo} - ${empresa}`,
       text: [
-        "Nueva solicitud de cotizacion desde rentbyte.cl",
+        "Nueva solicitud de cotización desde rentbyte.cl",
         "",
         `Nombre: ${nombre}`,
         `Empresa: ${empresa}`,
         `Email: ${email}`,
-        `Telefono: ${telefono || "No informado"}`,
+        `Teléfono: ${telefono || "No informado"}`,
         `Tipo de equipo: ${tipo}`,
         `Cantidad estimada: ${cantidad}`,
         `Plazo: ${plazo}`,
