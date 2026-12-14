@@ -60,12 +60,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Selecciona un plazo de arriendo desde 6 meses." }, { status: 400 })
   }
 
+  const traceContext = { nombre, email }
+
+  console.info("Contact form completed", traceContext)
+
   if (!resend) {
+    console.error("Contact email send result", { ...traceContext, emailSent: false, reason: "Missing RESEND_API_KEY" })
     return NextResponse.json({ error: "Falta configurar RESEND_API_KEY." }, { status: 500 })
   }
 
   try {
-    await resend.emails.send({
+    const emailResult = await resend.emails.send({
       from: CONTACT_FROM_EMAIL,
       to: [CONTACT_TO_EMAIL],
       replyTo: email,
@@ -87,9 +92,18 @@ export async function POST(request: Request) {
       ].join("\n"),
     })
 
+    if (emailResult.error) {
+      console.error("Contact email send result", { ...traceContext, emailSent: false, error: emailResult.error.message })
+      return NextResponse.json({ error: "No se pudo enviar la solicitud." }, { status: 500 })
+    }
+
+    console.info("Contact email send result", { ...traceContext, emailSent: true, emailId: emailResult.data?.id })
+
     return NextResponse.json({ ok: true })
   } catch (error) {
-    console.error("Error sending contact email", error)
+    const errorMessage = error instanceof Error ? error.message : String(error)
+
+    console.error("Contact email send result", { ...traceContext, emailSent: false, error: errorMessage })
     return NextResponse.json({ error: "No se pudo enviar la solicitud." }, { status: 500 })
   }
 }
